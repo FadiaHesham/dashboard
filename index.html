@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم</title>
+    <!-- Bootstrap RTL CSS -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Google Fonts - Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <!-- Top Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+        <div class="container-fluid">
+            <!-- Menu Toggle Button -->
+            <button class="btn btn-outline-primary me-3" type="button" id="sidebarToggle">
+                <i class="bi bi-list"></i>
+            </button>
+            
+            <!-- Brand -->
+            <a class="navbar-brand fw-bold text-primary" href="#">
+                <i class="bi bi-speedometer2 me-2"></i>
+                لوحة التحكم
+            </a>
+            
+            <!-- Search -->
+            <div class="flex-grow-1 mx-3 d-none d-md-block">
+                <div class="input-group" style="max-width: 400px;">
+                    <input type="text" class="form-control" placeholder="البحث...">
+                    <button class="btn btn-outline-secondary" type="button">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- User Actions -->
+            <div class="d-flex align-items-center gap-2">
+                <!-- Notifications -->
+                <button class="btn btn-outline-secondary position-relative">
+                    <i class="bi bi-bell"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        3
+                    </span>
+                </button>
+                
+                <!-- User Dropdown -->
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                        <i class="bi bi-person-circle me-1"></i>
+                        المستخدم
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-person me-2"></i>الملف الشخصي</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-gear me-2"></i>الإعدادات</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item" href="#"><i class="bi bi-box-arrow-right me-2"></i>تسجيل الخروج</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h5 class="mb-0">القائمة الرئيسية</h5>
+            <button class="btn btn-sm btn-outline-secondary" id="sidebarClose">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        
+        <div class="sidebar-body">
+            <ul class="nav flex-column">
+                <!-- الاحتياجات -->
+                <li class="nav-item">
+                    <a class="nav-link active" href="#">
+                        <i class="bi bi-house-door"></i>
+                        <span>الاحتياجات</span>
+                    </a>
+                </li>
+                
+                <!-- الفئات -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-grid-3x3-gap"></i>
+                        <span>الفئات</span>
+                    </a>
+                </li>
+                
+                <!-- الفروع -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-building"></i>
+                        <span>الفروع</span>
+                    </a>
+                </li>
+                
+                <!-- العملاء -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-people"></i>
+                        <span>العملاء</span>
+                    </a>
+                </li>
+                
+                <!-- المنتجات (مع قائمة فرعية) -->
+                <li class="nav-item">
+                    <a class="nav-link collapsed" href="#" data-bs-toggle="collapse" data-bs-target="#productsSubmenu">
+                        <i class="bi bi-box-seam"></i>
+                        <span>المنتجات</span>
+                        <i class="bi bi-chevron-down ms-auto"></i>
+                    </a>
+                    <div class="collapse" id="productsSubmenu">
+                        <ul class="nav flex-column ms-3">
+                            <li class="nav-item">
+                                <a class="nav-link submenu-link" href="#">
+                                    <i class="bi bi-dot"></i>
+                                    الفئات
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link submenu-link" href="#">
+                                    <i class="bi bi-dot"></i>
+                                    منتجات الفئة
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link submenu-link" href="#">
+                                    <i class="bi bi-dot"></i>
+                                    تجميع مجموعة
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+                
+                <!-- الخزائن -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-safe"></i>
+                        <span>الخزائن</span>
+                    </a>
+                </li>
+                
+                <!-- المورد -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-truck"></i>
+                        <span>المورد</span>
+                    </a>
+                </li>
+                
+                <!-- العروض -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-percent"></i>
+                        <span>العروض</span>
+                    </a>
+                </li>
+                
+                <!-- المستخدمين -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-person-gear"></i>
+                        <span>المستخدمين</span>
+                    </a>
+                </li>
+                
+                <!-- الزكاة والدخل -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-calculator"></i>
+                        <span>الزكاة والدخل</span>
+                    </a>
+                </li>
+                
+                <!-- الاشتراكات -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-credit-card"></i>
+                        <span>الاشتراكات</span>
+                    </a>
+                </li>
+                
+                <!-- التاريخ -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-calendar3"></i>
+                        <span>التاريخ</span>
+                    </a>
+                </li>
+                
+                <!-- التقارير -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        <i class="bi bi-file-earmark-bar-graph"></i>
+                        <span>التقارير</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container-fluid">
+            <!-- Welcome Header -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="welcome-header">
+                        <h2 class="fw-bold text-dark mb-2">مرحبًا بك في لوحة التحكم</h2>
+                        <p class="text-muted mb-0">نظرة شاملة على أداء النظام والإحصائيات الحالية</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="card stats-card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="stats-icon bg-primary">
+                                    <i class="bi bi-people text-white"></i>
+                                </div>
+                                <div class="ms-3">
+                                    <h3 class="fw-bold mb-0">2,547</h3>
+                                    <p class="text-muted mb-0 small">إجمالي العملاء</p>
+                                    <small class="text-success">
+                                        <i class="bi bi-arrow-up"></i> +12.5%
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card stats-card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="stats-icon bg-success">
+                                    <i class="bi bi-cart text-white"></i>
+                                </div>
+                                <div class="ms-3">
+                                    <h3 class="fw-bold mb-0">45,230 ر.س</h3>
+                                    <p class="text-muted mb-0 small">المبيعات اليوم</p>
+                                    <small class="text-success">
+                                        <i class="bi bi-arrow-up"></i> +8.3%
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card stats-card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="stats-icon bg-warning">
+                                    <i class="bi bi-box text-white"></i>
+                                </div>
+                                <div class="ms-3">
+                                    <h3 class="fw-bold mb-0">1,234</h3>
+                                    <p class="text-muted mb-0 small">المنتجات</p>
+                                    <small class="text-danger">
+                                        <i class="bi bi-arrow-down"></i> -2.1%
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="card stats-card border-0 shadow-sm h-100">
+                        <div class="card-body">
+                            <div class="d-flex align-items-center">
+                                <div class="stats-icon bg-info">
+                                    <i class="bi bi-graph-up text-white"></i>
+                                </div>
+                                <div class="ms-3">
+                                    <h3 class="fw-bold mb-0">23.5%</h3>
+                                    <p class="text-muted mb-0 small">النمو الشهري</p>
+                                    <small class="text-success">
+                                        <i class="bi bi-arrow-up"></i> +5.2%
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div class="row g-4 mb-4">
+                <!-- Sales Chart -->
+                <div class="col-lg-8">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-transparent border-0">
+                            <h5 class="fw-bold mb-0">إحصائيات المبيعات</h5>
+                            <small class="text-muted">نظرة عامة على الأداء الشهري</small>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container">
+                                <div class="chart-bars d-flex align-items-end justify-content-between" style="height: 200px;">
+                                    <div class="chart-bar" data-value="65">
+                                        <div class="bar bg-primary" style="height: 65%;"></div>
+                                        <small class="text-muted">يناير</small>
+                                    </div>
+                                    <div class="chart-bar" data-value="78">
+                                        <div class="bar bg-primary" style="height: 78%;"></div>
+                                        <small class="text-muted">فبراير</small>
+                                    </div>
+                                    <div class="chart-bar" data-value="85">
+                                        <div class="bar bg-primary" style="height: 85%;"></div>
+                                        <small class="text-muted">مارس</small>
+                                    </div>
+                                    <div class="chart-bar" data-value="72">
+                                        <div class="bar bg-primary" style="height: 72%;"></div>
+                                        <small class="text-muted">أبريل</small>
+                                    </div>
+                                    <div class="chart-bar" data-value="95">
+                                        <div class="bar bg-primary" style="height: 95%;"></div>
+                                        <small class="text-muted">مايو</small>
+                                    </div>
+                                    <div class="chart-bar" data-value="88">
+                                        <div class="bar bg-primary" style="height: 88%;"></div>
+                                        <small class="text-muted">يونيو</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="col-lg-4">
+                    <div class="card border-0 shadow-sm h-100">
+                        <div class="card-header bg-transparent border-0">
+                            <h5 class="fw-bold mb-0">الأنشطة الأخيرة</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon bg-success">
+                                        <i class="bi bi-plus"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <h6 class="mb-1">طلب جديد</h6>
+                                        <p class="text-muted small mb-1">طلب رقم #1234</p>
+                                        <small class="text-muted">منذ 5 دقائق</small>
+                                    </div>
+                                </div>
+
+                                <div class="activity-item">
+                                    <div class="activity-icon bg-primary">
+                                        <i class="bi bi-box"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <h6 class="mb-1">تم إضافة منتج</h6>
+                                        <p class="text-muted small mb-1">منتج جديد في المخزن</p>
+                                        <small class="text-muted">منذ 15 دقيقة</small>
+                                    </div>
+                                </div>
+
+                                <div class="activity-item">
+                                    <div class="activity-icon bg-info">
+                                        <i class="bi bi-person-plus"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <h6 class="mb-1">عميل جديد</h6>
+                                        <p class="text-muted small mb-1">تم تسجيل عميل جديد</p>
+                                        <small class="text-muted">منذ 30 دقيقة</small>
+                                    </div>
+                                </div>
+
+                                <div class="activity-item">
+                                    <div class="activity-icon bg-warning">
+                                        <i class="bi bi-arrow-repeat"></i>
+                                    </div>
+                                    <div class="activity-content">
+                                        <h6 class="mb-1">تحديث المخزون</h6>
+                                        <p class="text-muted small mb-1">تم تحديث كمية المنتجات</p>
+                                        <small class="text-muted">منذ ساعة</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Info -->
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h6 class="fw-bold mb-3">أحدث العمليات</h6>
+                            <ul class="list-unstyled mb-0">
+                                <li class="mb-2"><i class="bi bi-check-circle text-success me-2"></i>تم إضافة 15 منتج جديد إلى المخزون</li>
+                                <li class="mb-2"><i class="bi bi-clock text-warning me-2"></i>23 طلب جديد في انتظار المعالجة</li>
+                                <li class="mb-2"><i class="bi bi-person-plus text-info me-2"></i>8 عملاء جدد تم تسجيلهم اليوم</li>
+                                <li class="mb-0"><i class="bi bi-arrow-up-circle text-primary me-2"></i>تم تحديث أسعار 45 منتج</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h6 class="fw-bold mb-3">التنبيهات المهمة</h6>
+                            <div class="alert alert-warning py-2 mb-2">
+                                <i class="bi bi-exclamation-triangle me-2"></i>
+                                منتجات قاربت على النفاد (12 منتج)
+                            </div>
+                            <div class="alert alert-info py-2 mb-2">
+                                <i class="bi bi-info-circle me-2"></i>
+                                طلبات تحتاج مراجعة (5 طلبات)
+                            </div>
+                            <div class="alert alert-success py-2 mb-0">
+                                <i class="bi bi-check-circle me-2"></i>
+                                النظام يعمل بشكل طبيعي
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="assets/js/popper.min.js"></script>
+    <script src="assets/js/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/bootstrap.js"></script>
+    <!-- Custom JS -->
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
